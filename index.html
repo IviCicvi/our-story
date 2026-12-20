@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наша история ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --pink: #e8b4c8;
+    --deep: #7a4a5e;
+    --cream: #fdf6f0;
+    --text: #4a3a40;
+    --white: #ffffff;
+  }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(160deg, #fdf6f0, #f8e1e7);
+  }
+  .hero-img-wrap {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 30px rgba(122,74,94,0.18);
+    border: 4px solid #fff;
+    background: #fff;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--deep);
+    font-weight: normal;
+    letter-spacing: 1px;
+  }
+  .hero .sub {
+    margin-top: 10px;
+    font-style: italic;
+    color: var(--pink);
+    font-size: 1.2rem;
+  }
+  .counter {
+    margin-top: 35px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .counter div {
+    background: var(--white);
+    padding: 14px 18px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(122,74,94,0.08);
+    min-width: 80px;
+  }
+  .counter .num {
+    font-size: 1.8rem;
+    color: var(--deep);
+    display: block;
+    font-weight: bold;
+  }
+  .counter .lbl {
+    font-size: 0.8rem;
+    color: #a08090;
+  }
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 20px;
+  }
+  h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--deep);
+    font-weight: normal;
+    margin-bottom: 50px;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 2px dashed var(--pink);
+  }
+  .event {
+    position: relative;
+    margin-bottom: 45px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: #fff;
+    padding: 16px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(122,74,94,0.05);
+  }
+  .event::before {
+    content: "♥";
+    position: absolute;
+    left: -40px;
+    top: 20px;
+    color: var(--pink);
+    font-size: 1.3rem;
+  }
+  .event .event-img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 16px;
+    flex-shrink: 0;
+    background: #f8e1e7;
+  }
+  .event .event-text .date {
+    font-size: 0.85rem;
+    color: var(--pink);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .event .event-text .title {
+    font-size: 1.2rem;
+    color: var(--deep);
+    margin: 4px 0;
+    font-weight: bold;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+  }
+  .gallery .photo {
+    aspect-ratio: 1;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(122,74,94,0.08);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .gallery .photo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(122,74,94,0.15);
+  }
+  .gallery .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .reason {
+    background: var(--white);
+    padding: 25px 20px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(122,74,94,0.06);
+    text-align: center;
+    font-style: italic;
+  }
+  .reason .heart-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .letter {
+    background: var(--white);
+    padding: 45px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(122,74,94,0.08);
+    white-space: pre-line;
+    font-size: 1.15rem;
+    text-align: center;
+    color: var(--deep);
+  }
+  .music {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .music-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 20px rgba(122,74,94,0.12);
+  }
+  .music h3 {
+    font-weight: normal;
+    color: var(--deep);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+  .music button {
+    background: var(--deep);
+    color: #fff;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.3s ease;
+  }
+  .music button:hover {
+    background: #5c3647;
+  }
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #a08090;
+    font-size: 0.9rem;
+  }
+  footer .heart {
+    color: var(--pink);
+    font-size: 1.2rem;
+    animation: pulse 1.5s infinite;
+    display: inline-block;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 58, 64, 0.92);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  @media (max-width: 600px) {
+    .event { flex-direction: column; align-items: center; text-align: center; }
+    .event::before { top: 10px; }
+    .event .event-img { width: 100%; height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<header class="hero">
+  <div class="hero-img-wrap">
+    <img src="images/9.webp" alt="Bubu и Dudu">
+  </div>
+  <h1>Наша история</h1>
+  <p class="sub">Bubu и Dudu — это про нас</p>
+  <div class="counter" id="counter"></div>
+</header>
+
+<!-- ТАЙМЛАЙН -->
+<section>
+  <h2>Наши моменты</h2>
+  <div class="timeline">
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/3.jpg" alt="Выпускной">
+      <div class="event-text">
+        <div class="date">1 июня 2021</div>
+        <div class="title">Первый день лета</div>
+        <p>Который изменит многое в твоей жизни</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/2.jpg" alt="Тайные встречи">
+      <div class="event-text">
+        <div class="date">2021–2022</div>
+        <div class="title">Тайные встречи</div>
+        <p>Проводили тайные встречи — украдкой, но с самыми тёплыми чувствами.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/5.jpg" alt="Институт">
+      <div class="event-text">
+        <div class="date">2021</div>
+        <div class="title">Поступление в институт</div>
+        <p>Поступили в институт. Новая глава — и мы всё ещё вместе, шагаем дальше рука об руку.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/9.webp" alt="Трудности со здоровьем">
+      <div class="event-text">
+        <div class="date">2023</div>
+        <div class="title">Трудности со здоровьем</div>
+        <p>Прошли через трудности со здоровьем и справились. Вместе — значит вместе.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/8.jpg" alt="Права">
+      <div class="event-text">
+        <div class="date">2023–2026</div>
+        <div class="title">Получили права</div>
+        <p>Получили права для вождения автомобиля. Теперь наши поездки стали ещё свободнее.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/4.jpg" alt="Свадьба">
+      <div class="event-text">
+        <div class="date">2025</div>
+        <div class="title">Свадьба</div>
+        <p>Сыграли свадьбу. Самый счастливый день, который мы так долго ждали.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/7.jpg" alt="Кошка Луна">
+      <div class="event-text">
+        <div class="date">2025</div>
+        <div class="title">Кошка Луна</div>
+        <p>Завели кошку Луну. Теперь нас трое — и это только начало.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/8.jpg" alt="Машина">
+      <div class="event-text">
+        <div class="date">2025</div>
+        <div class="title">Купили машину</div>
+        <p>Купили машину. Первая совместная покупка, которая даёт ощущение дома на колёсах.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/1.gif" alt="Парфюм">
+      <div class="event-text">
+        <div class="date">2025-2026</div>
+        <div class="title">Нашли твой парфюм</div>
+        <p>Нашли твой парфюм. Тот самый запах, который теперь ассоциируется только с тобой.</p>
+      </div>
+    </div>
+
+    <div class="event fade-in">
+      <img class="event-img" src="images/6.png" alt="Новый iPhone">
+      <div class="event-text">
+        <div class="date">2027</div>
+        <div class="title">Новый iPhone</div>
+        <p>У тебя появился новый iPhone. Маленькая радость, которая делает наши дни ещё ярче.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+<section>
+  <h2>Мы с Bubu и Dudu</h2>
+  <div class="gallery">
+    <div class="photo fade-in"><img src="images/1.gif" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/2.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/3.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/4.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/5.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/6.png" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/7.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/8.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/9.webp" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+    <div class="photo fade-in"><img src="images/10.jpg" alt="Bubu и Dudu" onclick="openLightbox(this.src)"></div>
+  </div>
+</section>
+
+<!-- ЗА ЧТО Я ТЕБЯ ЛЮБЛЮ -->
+<section>
+  <h2>За что я тебя люблю</h2>
+  <div class="reasons">
+    <div class="reason fade-in">
+      <span class="heart-icon">❤️</span>
+      <p>За твою улыбку, от которой у меня внутри всё тает</p>
+    </div>
+    <div class="reason fade-in">
+      <span class="heart-icon">💕</span>
+      <p>За то, как ты заботишься о мелочах</p>
+    </div>
+    <div class="reason fade-in">
+      <span class="heart-icon">✨</span>
+      <p>За твой смех, который я слышу даже в тишине</p>
+    </div>
+    <div class="reason fade-in">
+      <span class="heart-icon">🌷</span>
+      <p>За то, что рядом с тобой я становлюсь лучше</p>
+    </div>
+    <div class="reason fade-in">
+      <span class="heart-icon">🥰</span>
+      <p>За то, как ты умеешь превращать обычный день в праздник</p>
+    </div>
+    <div class="reason fade-in">
+      <span class="heart-icon">🏡</span>
+      <p>За то, что ты — мой дом</p>
+    </div>
+  </div>
+</section>
+
+<!-- ПИСЬМО -->
+<section>
+  <h2>Письмо тебе</h2>
+  <div class="letter">
+    Любимая,
+
+    В песне есть строчка: «Стелим пол обрывками из календаря с тобой». Я часто думаю: это ведь про нас. Все эти годы — выпускной, тайные встречи, институт, трудности, свадьба, Луна, машина — это и есть те самые «обрывки календаря», из которых мы вместе собрали нашу жизнь.
+
+    Там поётся: «Чтоб быть счастливым, быть не обязательно богатым». Я понял это очень давно — рядом с тобой. Настоящее счастье — это не вещи, а то, как ты улыбаешься, как заботишься о мелочах, как превращаешь обычный день в праздник.
+
+    И ещё: «Что можно оставаться другом, оставаться братом, при этом добиваться результата». Мы с тобой не просто муж и жена. Мы — команда. Мы прошли через многое и каждый раз становились только ближе.
+
+    А самое главное — «Туда, где время моё замедляет скорость, разбиваясь птицей в душе». Рядом с тобой я хочу, чтобы время остановилось. И я знаю: «Ведь это время дано, чтоб нашу жизнь пустую усадить цветами» — ты и есть те цветы, которыми ты наполняешь каждый мой день.
+
+    Спасибо, что ты рядом. Спасибо за каждый момент. Я люблю тебя — и буду любить всегда.
+
+    Твой навсегда ❤️
+  </div>
+</section>
+
+<!-- МУЗЫКА -->
+<div class="music">
+  <img class="music-img" src="images/10.jpg" alt="Bubu и Dudu">
+  <h3>Наша песня — «Время» (Макс Корж)</h3>
+  <button id="musicBtn">▶ Включить</button>
+  <audio id="audio" src="song/song Time.mp3" loop></audio>
+</div>
+
+<footer>
+  <p>Сделано с любовью <span class="heart">❤️</span></p>
+  <p style="margin-top: 8px; font-size: 0.8rem;">1 июня 2021 — навсегда</p>
+</footer>
+
+<!-- ЛАЙТБОКС -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  const start = new Date('2021-06-01T00:00:00');
+
+  function updateCounter() {
+    const now = new Date();
+    const diff = now - start;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    document.getElementById('counter').innerHTML = `
+      <div><span class="num">${days}</span><span class="lbl">дней</span></div>
+      <div><span class="num">${hours}</span><span class="lbl">часов</span></div>
+      <div><span class="num">${minutes}</span><span class="lbl">минут</span></div>
+      <div><span class="num">${seconds}</span><span class="lbl">секунд</span></div>
+    `;
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  const audio = document.getElementById('audio');
+  const btn = document.getElementById('musicBtn');
+  btn.addEventListener('click', () => {
+    if (audio.paused) { 
+      audio.play(); 
+      btn.textContent = '⏸ Пауза'; 
+    } else { 
+      audio.pause(); 
+      btn.textContent = '▶ Включить'; 
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+</script>
+</body>
+</html>
