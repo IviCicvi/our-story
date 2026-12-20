@@ -31,8 +31,8 @@
     background: linear-gradient(160deg, #fdf6f0, #f8e1e7);
   }
   .hero-img-wrap {
-    width: 240px;
-    height: 240px;
+    width: 220px;
+    height: 220px;
     border-radius: 50%;
     overflow: hidden;
     margin-bottom: 25px;
@@ -58,7 +58,7 @@
     font-size: 1.2rem;
   }
   .counter {
-    margin-top: 35px;
+    margin-top: 30px;
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
@@ -80,6 +80,31 @@
   .counter .lbl {
     font-size: 0.8rem;
     color: #a08090;
+  }
+  .hero-music {
+    margin-top: 30px;
+  }
+  .hero-music-btn {
+    background: var(--deep);
+    color: #fff;
+    border: none;
+    padding: 15px 36px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 8px 22px rgba(122,74,94,0.25);
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .hero-music-btn:hover {
+    background: #5c3647;
+    transform: translateY(-2px);
+  }
+  .music-hint {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: #a08090;
+    font-style: italic;
   }
   section {
     max-width: 900px;
@@ -188,39 +213,6 @@
     text-align: center;
     color: var(--deep);
   }
-  .music {
-    text-align: center;
-    padding: 40px 20px;
-  }
-  .music-img {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 20px;
-    border: 4px solid #fff;
-    box-shadow: 0 8px 20px rgba(122,74,94,0.12);
-  }
-  .music h3 {
-    font-weight: normal;
-    color: var(--deep);
-    margin-bottom: 20px;
-    font-size: 1.3rem;
-  }
-  .music button {
-    background: var(--deep);
-    color: #fff;
-    border: none;
-    padding: 14px 35px;
-    border-radius: 30px;
-    font-size: 1rem;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.3s ease;
-  }
-  .music button:hover {
-    background: #5c3647;
-  }
   footer {
     text-align: center;
     padding: 40px 20px;
@@ -280,6 +272,13 @@
   <h1>Наша история</h1>
   <p class="sub">Bubu и Dudu — это про нас</p>
   <div class="counter" id="counter"></div>
+
+  <!-- КНОПКА МУЗЫКИ СВЕРХУ -->
+  <div class="hero-music">
+    <button id="musicBtn" class="hero-music-btn">🎵 Включить нашу песню</button>
+    <p class="music-hint">Нажми на кнопку, включи музыку и листай вниз ❤️</p>
+    <audio id="audio" src="song/song time.mp3" loop></audio>
+  </div>
 </header>
 
 <!-- ТАЙМЛАЙН -->
@@ -448,14 +447,6 @@
   </div>
 </section>
 
-<!-- МУЗЫКА -->
-<div class="music">
-  <img class="music-img" src="images/10.jpg" alt="Bubu и Dudu">
-  <h3>Наша песня — «Время» (Макс Корж)</h3>
-  <button id="musicBtn">▶ Включить</button>
-  <audio id="audio" src="song/song Time.mp3" loop></audio>
-</div>
-
 <footer>
   <p>Сделано с любовью <span class="heart">❤️</span></p>
   <p style="margin-top: 8px; font-size: 0.8rem;">1 июня 2021 — навсегда</p>
@@ -494,7 +485,7 @@
       btn.textContent = '⏸ Пауза'; 
     } else { 
       audio.pause(); 
-      btn.textContent = '▶ Включить'; 
+      btn.textContent = '🎵 Включить нашу песню'; 
     }
   });
 
